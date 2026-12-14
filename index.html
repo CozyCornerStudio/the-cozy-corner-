@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 The Cozy Corner 🌸</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff1f5;
+      color: #75445c;
+    }
+
+    header {
+      background: #f8cddd;
+      text-align: center;
+      padding: 25px 12px;
+    }
+
+    header h1 { margin: 0 0 8px; }
+    header p { margin: 0; }
+
+    main {
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    .slide {
+      display: none;
+      background: white;
+      padding: 30px 22px;
+      min-height: 370px;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(117,68,92,.10);
+      text-align: center;
+    }
+
+    .slide.active { display: block; }
+
+    h2 { color: #c16d91; margin-top: 5px; }
+    h3 { color: #c16d91; }
+
+    .card {
+      background: #ffe5ef;
+      padding: 20px;
+      border-radius: 14px;
+      margin: 15px 0;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #edb6cc;
+      border-radius: 10px;
+      font-size: 16px;
+      margin: 8px 0;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.3);
+      margin-right: 10px;
+    }
+
+    button {
+      background: #c16d91;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 5px;
+    }
+
+    button:hover { background: #a94f78; }
+
+    button:disabled {
+      background: #d9b7c5;
+      cursor: not-allowed;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    #pageCounter {
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .progress-container {
+      background: #f8dce7;
+      height: 18px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      background: #c16d91;
+      height: 100%;
+      width: 0%;
+      transition: width .3s;
+    }
+
+    .gallery-image {
+      width: 100%;
+      max-width: 430px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin: 15px auto;
+    }
+
+    .image-fallback {
+      display: none;
+      width: 100%;
+      max-width: 430px;
+      height: 260px;
+      margin: 15px auto;
+      border-radius: 14px;
+      background: #ffe5ef;
+      font-size: 65px;
+      place-items: center;
+    }
+
+    .dream-box {
+      background: #ffe5ef;
+      padding: 25px;
+      border-radius: 14px;
+      margin: 20px 0;
+      font-size: 18px;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(3, 70px);
+      justify-content: center;
+      gap: 8px;
+      margin: 20px auto;
+    }
+
+    .tic-cell {
+      width: 70px;
+      height: 70px;
+      font-size: 28px;
+      background: #ffe5ef;
+      color: #75445c;
+      margin: 0;
+    }
+
+    .memory-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(45px, 1fr));
+      gap: 8px;
+      max-width: 340px;
+      margin: 20px auto;
+    }
+
+    .memory-card {
+      height: 65px;
+      font-size: 25px;
+      margin: 0;
+      padding: 5px;
+    }
+
+    .memory-card.matched {
+      background: #f8cddd;
+      cursor: default;
+    }
+
+    .game-status {
+      font-weight: bold;
+      min-height: 25px;
+    }
+
+    footer {
+      background: #f8cddd;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 450px) {
+      .slide { padding: 22px 15px; }
+      .gallery-image, .image-fallback { height: 190px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🌸 The Cozy Corner 🌸</h1>
+    <p>A little corner of creativity, happiness and fun!</p>
+  </header>
+
+  <main>
+
+    <!-- SLIDE 1: HOME WELCOME -->
+    <section class="slide active">
+      <h2>🏠 Welcome Home!</h2>
+      <div class="card">
+        <h3>Welcome to The Cozy Corner!</h3>
+        <p>A little place filled with creativity, happiness and fun!</p>
+        <p>What should I call you?</p>
+        <input type="text" id="visitorName" placeholder="Enter your nickname">
+        <button onclick="sayWelcome()">Say Hello!</button>
+        <p id="welcomeMessage"></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: DAILY INSPIRATION -->
+    <section class="slide">
+      <h2>✨ Daily Inspiration</h2>
+      <div class="card">
+        <h3>A Little Inspiration</h3>
+        <p id="inspirationText">Click the button for a little inspiration!</p>
+        <button onclick="getInspiration()">Get Inspiration</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ABOUT ME -->
+    <section class="slide">
+      <h2>🌷 About Me</h2>
+      <div class="card">
+        <h3>A Little About Me</h3>
+        <p>Welcome to my little corner of the internet!</p>
+        <p>I love learning new things, being creative and trying exciting activities.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MUSIC -->
+    <section class="slide">
+      <h2>🎵 My Favourite Things</h2>
+      <div class="card">
+        <h3>Music</h3>
+        <p>I love music, singing and creating my own songs!</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CREATIVITY -->
+    <section class="slide">
+      <h2>🎨 My Favourite Things</h2>
+      <div class="card">
+        <h3>Creativity</h3>
+        <p>I love making things and using my imagination.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CUTE THINGS -->
+    <section class="slide">
+      <h2>🧸 My Favourite Things</h2>
+      <div class="card">
+        <h3>Cute Things</h3>
+        <p>I love cute things and pretty decorations!</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CODING -->
+    <section class="slide">
+      <h2>💻 My Favourite Things</h2>
+      <div class="card">
+        <h3>Coding</h3>
+        <p>I enjoy learning how to build websites and create things with code!</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PINK BEDROOM -->
+    <section class="slide">
+      <h2>📸 My Photo Gallery</h2>
+
+      <img
+        class="gallery-image"
+        src="https://images.squarespace-cdn.com/content/v1/63dde481bbabc6724d988548/a3d53802-5583-4b62-80cc-b423cb6060a6/_f8a6ba99-24dc-4b41-8977-5e8f150c8c11.jpg?format=1000w"
+        alt="Pretty pink aesthetic bedroom"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+      >
+      <div class="image-fallback">🎀🛏️🌸</div>
+
+      <p>A cozy pink bedroom! 🎀</p>
+    </section>
+
+    <!-- SLIDE 9: TEDDY BEAR -->
+    <section class="slide">
+      <h2>📸 My Photo Gallery</h2>
+
+      <img
+        class="gallery-image"
+        src="https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/0a3d901d-ed83-4ebf-9598-1af1ade78031.png"
+        alt="Cute teddy bear with a pink bow"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+      >
+      <div class="image-fallback">🧸🎀💗</div>
+
+      <p>A cute teddy bear! 🧸</p>
+    </section>
+
+    <!-- SLIDE 10: BUTTERFLY -->
+    <section class="slide">
+      <h2>📸 My Photo Gallery</h2>
+
+      <img
+        class="gallery-image"
+        src="https://alphauniverse.sony.com.tw/files/images/%E6%96%87%E7%AB%A0%E9%A0%86%E5%BA%8F-3_article_20260203114426575_h1080.jpg"
+        alt="Butterfly resting on pink flowers"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+      >
+      <div class="image-fallback">🦋🌸🌷</div>
+
+      <p>A butterfly on pink flowers! 🦋</p>
+    </section>
+
+    <!-- SLIDE 11: BUCKET LIST INTRO -->
+    <section class="slide">
+      <h2>🌍 My Bucket List</h2>
+      <div class="card">
+        <h3>My Five Dreams!</h3>
+        <p>Here are five things I would love to do and accomplish!</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: IGBO -->
+    <section class="slide">
+      <h2>🌍 Dream One</h2>
+      <div class="dream-box">Learn my language, Igbo! 💗</div>
+      <label><input type="checkbox" class="bucket-check"> I completed this dream!</label>
+    </section>
+
+    <!-- SLIDE 13: SONG -->
+    <section class="slide">
+      <h2>🎤 Dream Two</h2>
+      <div class="dream-box">Make a song using my own singing voice! 🎵</div>
+      <label><input type="checkbox" class="bucket-check"> I completed this dream!</label>
+    </section>
+
+    <!-- SLIDE 14: DUBAI -->
+    <section class="slide">
+      <h2>✈️ Dream Three</h2>
+      <div class="dream-box">Visit Dubai!</div>
+      <label><input type="checkbox" class="bucket-check" checked> I completed this dream!</label>
+    </section>
+
+    <!-- SLIDE 15: FLORIDA -->
+    <section class="slide">
+      <h2>🌴 Dream Four</h2>
+      <div class="dream-box">Visit Florida!</div>
+      <label><input type="checkbox" class="bucket-check"> I completed this dream!</label>
+    </section>
+
+    <!-- SLIDE 16: PIZZA -->
+    <section class="slide">
+      <h2>🍕 Dream Five</h2>
+      <div class="dream-box">Learn to make pizza all by myself!</div>
+      <label><input type="checkbox" class="bucket-check"> I completed this dream!</label>
+    </section>
+
+    <!-- SLIDE 17: PROGRESS -->
+    <section class="slide">
+      <h2>⭐ My Dream Progress</h2>
+      <div class="card">
+        <h3>Look How Far I've Come!</h3>
+        <p id="progressText">1 out of 5 dreams completed!</p>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: GAMES INTRO -->
+    <section class="slide">
+      <h2>🎮 The Fun Zone!</h2>
+      <div class="card">
+        <h3>Ready to Play?</h3>
+        <p>Welcome to the games section!</p>
+        <p>There are three fun games waiting for you.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: TIC TAC TOE -->
+    <section class="slide">
+      <h2>⭕ Tic-Tac-Toe</h2>
+      <p>Two players take turns. Get three in a row to win!</p>
+
+      <div class="game-board">
+        <button class="tic-cell" onclick="playTicTacToe(0)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(1)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(2)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(3)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(4)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(5)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(6)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(7)"></button>
+        <button class="tic-cell" onclick="playTicTacToe(8)"></button>
+      </div>
+
+      <p class="game-status" id="ticStatus">Player X's turn!</p>
+      <button onclick="resetTicTacToe()">Restart Game</button>
+    </section>
+
+    <!-- SLIDE 20: MYSTERY QUESTION -->
+    <section class="slide">
+      <h2>🎁 Mystery Question Box</h2>
+
+      <p id="mysteryQuestion">Your mystery question is waiting!</p>
+
+      <textarea id="mysteryAnswer" rows="4" placeholder="Write your answer here..."></textarea>
+
+      <button onclick="submitMysteryAnswer()">Submit Answer</button>
+      <button onclick="newMysteryQuestion()">Get Another Question</button>
+
+      <p id="mysteryMessage"></p>
+    </section>
+
+    <!-- SLIDE 21: MEMORY MATCH -->
+    <section class="slide">
+      <h2>🧠 Memory Match</h2>
+      <p>Flip two cards and find matching pairs!</p>
+
+      <div class="memory-board" id="memoryBoard"></div>
+
+      <p class="game-status" id="memoryStatus">Find the matching pairs!</p>
+
+      <button onclick="startMemoryGame()">Restart Memory Game</button>
+    </section>
+
+    <!-- SLIDE 22: GOODBYE -->
+    <section class="slide">
+      <h2>🎀 You Made It!</h2>
+      <div class="card">
+        <h3>Thank You for Visiting!</h3>
+        <p>Thank you for exploring The Cozy Corner!</p>
+        <p>I hope you had fun!</p>
+        <h2>💗 Have a Wonderful Day! 💗</h2>
+      </div>
+    </section>
+
+    <!-- BACK AND NEXT -->
+    <div class="navigation">
+      <button id="backButton" onclick="changeSlide(-1)">← Back</button>
+      <span id="pageCounter">Slide 1 of 22</span>
+      <button id="nextButton" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>🌸 Made with love for The Cozy Corner 🌸</p>
+  </footer>
+
+  <script>
+
+    // SLIDESHOW
+
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    function showSlide() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle("active", index === currentSlide);
+      });
+
+      document.getElementById("backButton").disabled =
+        currentSlide === 0;
+
+      document.getElementById("nextButton").textContent =
+        currentSlide === slides.length - 1
+          ? "Start Again ↻"
+          : "Next →";
+
+      document.getElementById("pageCounter").textContent =
+        `Slide ${currentSlide + 1} of ${slides.length}`;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function changeSlide(direction) {
+      currentSlide += direction;
+
+      if (currentSlide < 0) currentSlide = 0;
+      if (currentSlide >= slides.length) currentSlide = 0;
+
+      showSlide();
+    }
+
+
+    // WELCOME MESSAGE
+
+    function sayWelcome() {
+      const name = document.getElementById("visitorName").value.trim();
+      const message = document.getElementById("welcomeMessage");
+
+      if (name === "") {
+        message.textContent = "Please enter your nickname first!";
+      } else {
+        message.textContent = `Welcome to The Cozy Corner, ${name}! 🌸`;
+      }
+    }
+
+
+    // DAILY INSPIRATION
+
+    const inspirations = [
+      "Believe in yourself. You can do amazing things! 💗",
+      "Every day is a new chance to learn something! 🌷",
+      "Your creativity makes you special! ✨",
+      "Keep trying, even when something feels difficult! 🌸",
+      "Dream big and enjoy the little things! 🦋"
+    ];
+
+    function getInspiration() {
+      const randomIndex = Math.floor(Math.random() * inspirations.length);
+
+      document.getElementById("inspirationText").textContent =
+        inspirations[randomIndex];
+    }
+
+
+    // BUCKET LIST PROGRESS
+
+    const bucketChecks = document.querySelectorAll(".bucket-check");
+
+    function updateProgress() {
+      let completed = 0;
+
+      bucketChecks.forEach(check => {
+        if (check.checked) completed++;
+      });
+
+      const total = bucketChecks.length;
+      const percentage = (completed / total) * 100;
+
+      document.getElementById("progressText").textContent =
+        `${completed} out of ${total} dreams completed!`;
+
+      document.getElementById("progressBar").style.width =
+        `${percentage}%`;
+    }
+
+    bucketChecks.forEach(check => {
+      check.addEventListener("change", updateProgress);
+    });
+
+    updateProgress();
+
+
+    // TIC TAC TOE
+
+    let ticBoard = ["", "", "", "", "", "", "", "", ""];
+    let currentPlayer = "X";
+    let ticGameOver = false;
+
+    const winningCombinations = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6]
+    ];
+
+    function playTicTacToe(index) {
+      if (ticBoard[index] !== "" || ticGameOver) return;
+
+      ticBoard[index] = currentPlayer;
+
+      const cells = document.querySelectorAll(".tic-cell");
+      cells[index].textContent = currentPlayer;
+
+      const winner = winningCombinations.some(combination => {
+        return combination.every(position => {
+          return ticBoard[position] === currentPlayer;
+        });
+      });
+
+      if (winner) {
+        document.getElementById("ticStatus").textContent =
+          `Player ${currentPlayer} wins! 🎉`;
+
+        ticGameOver = true;
+        return;
+      }
+
+      if (!ticBoard.includes("")) {
+        document.getElementById("ticStatus").textContent =
+          "It's a tie! 🤝";
+
+        ticGameOver = true;
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+      document.getElementById("ticStatus").textContent =
+        `Player ${currentPlayer}'s turn!`;
+    }
+
+    function resetTicTacToe() {
+      ticBoard = ["", "", "", "", "", "", "", "", ""];
+      currentPlayer = "X";
+      ticGameOver = false;
+
+      document.querySelectorAll(".tic-cell").forEach(cell => {
+        cell.textContent = "";
+      });
+
+      document.getElementById("ticStatus").textContent =
+        "Player X's turn!";
+    }
+
+
+    // MYSTERY QUESTION BOX
+
+    const mysteryQuestions = [
+      "If you could travel anywhere, where would you go?",
+      "What is one new skill you would love to learn?",
+      "If you could invent something, what would it be?",
+      "What would your perfect day look like?",
+      "If you could have any animal as a pet, what would you choose?",
+      "What is something that always makes you happy?"
+    ];
+
+    function newMysteryQuestion() {
+      const randomIndex = Math.floor(Math.random() * mysteryQuestions.length);
+
+      document.getElementById("mysteryQuestion").textContent =
+        mysteryQuestions[randomIndex];
+
+      document.getElementById("mysteryAnswer").value = "";
+      document.getElementById("mysteryMessage").textContent = "";
+    }
+
+    function submitMysteryAnswer() {
+      const answer = document.getElementById("mysteryAnswer").value.trim();
+      const message = document.getElementById("mysteryMessage");
+
+      if (answer === "") {
+        message.textContent = "Write an answer first! 💗";
+      } else {
+        message.textContent = "Answer submitted! Great thinking! 🌸";
+      }
+    }
+
+
+    // MEMORY MATCH
+
+    const memoryEmojis = ["🐱", "🐶", "🍓", "🌸", "🦋", "🍕"];
+
+    let memoryCards = [];
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let memoryLocked = false;
+
+    function startMemoryGame() {
+      const board = document.getElementById("memoryBoard");
+
+      memoryCards = [...memoryEmojis, ...memoryEmojis];
+      memoryCards.sort(() => Math.random() - 0.5);
+
+      flippedCards = [];
+      matchedPairs = 0;
+      memoryLocked = false;
+
+      board.innerHTML = "";
+
+      document.getElementById("memoryStatus").textContent =
+        "Find the matching pairs!";
+
+      memoryCards.forEach((emoji, index) => {
+        const card = document.createElement("button");
+
+        card.className = "memory-card";
+        card.textContent = "❔";
+        card.dataset.emoji = emoji;
+        card.dataset.index = index;
+
+        card.addEventListener("click", () => flipCard(card));
+
+        board.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (
+        memoryLocked ||
+        card.classList.contains("matched") ||
+        flippedCards.includes(card)
+      ) {
+        return;
+      }
+
+      card.textContent = card.dataset.emoji;
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        checkMemoryMatch();
+      }
+    }
+
+    function checkMemoryMatch() {
+      const firstCard = flippedCards[0];
+      const secondCard = flippedCards[1];
+
+      if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        flippedCards = [];
+        matchedPairs++;
+
+        if (matchedPairs === memoryEmojis.length) {
+          document.getElementById("memoryStatus").textContent =
+            "You found every pair! You win! 🎉";
+        } else {
+          document.getElementById("memoryStatus").textContent =
+            "It's a match! Keep going! 💗";
+        }
+
+      } else {
+        memoryLocked = true;
+
+        document.getElementById("memoryStatus").textContent =
+          "Not a match! Try again! 🌷";
+
+        setTimeout(() => {
+          firstCard.textContent = "❔";
+          secondCard.textContent = "❔";
+
+          flippedCards = [];
+          memoryLocked = false;
+        }, 1000);
+      }
+    }
+
+
+    // START EVERYTHING
+
+    showSlide();
+    startMemoryGame();
+
+  </script>
+
+</body>
+</html>
